@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shahid Ali — Remote Administrative & Records Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f5ef;
+    --paper-raised:#fbfaf5;
+    --ink:#16233f;
+    --text:#2b3245;
+    --text-soft:#5a6274;
+    --tan:#c8a165;
+    --tan-deep:#a97f3d;
+    --stamp:#9c3b3b;
+    --ledger:#3f6952;
+    --line:#d9d4c4;
+    --line-soft:#e6e2d4;
+    --shadow: 0 1px 0 rgba(22,35,63,0.05);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:
+      linear-gradient(90deg, rgba(217,212,196,0.35) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(rgba(217,212,196,0.35) 1px, transparent 1px) 0 0/40px 40px,
+      var(--paper);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+
+  h1,h2,h3{
+    font-family:'Lora', serif;
+    color:var(--ink);
+    margin:0;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.03em;
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  a{color:inherit;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(244,245,239,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink);
+    letter-spacing:0.06em;
+  }
+  .brand b{color:var(--stamp);}
+  nav.tabs{
+    display:flex;
+    gap:2px;
+  }
+  nav.tabs a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--text-soft);
+    padding:10px 14px;
+    border-radius:6px 6px 0 0;
+    border:1px solid transparent;
+    transition:color .15s ease, border-color .15s ease, background .15s ease;
+  }
+  nav.tabs a:hover{
+    color:var(--ink);
+    background:var(--paper-raised);
+    border-color:var(--line);
+    border-bottom-color:var(--paper-raised);
+  }
+  .nav-toggle{display:none;}
+
+  @media (max-width: 760px){
+    nav.tabs{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 80px;
+    position:relative;
+  }
+  .stamp{
+    position:absolute;
+    top:28px;
+    right:32px;
+    width:118px;
+    height:118px;
+    border:2.5px solid var(--stamp);
+    border-radius:50%;
+    color:var(--stamp);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    transform:rotate(-9deg);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    line-height:1.4;
+    text-transform:uppercase;
+    opacity:0.85;
+    padding:8px;
+  }
+  @media (max-width:640px){ .stamp{display:none;} }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--tan-deep);
+    margin-bottom:18px;
+    display:inline-block;
+    border-bottom:1px solid var(--tan-deep);
+    padding-bottom:4px;
+  }
+  .hero h1{
+    font-size:clamp(40px, 6vw, 68px);
+    font-weight:700;
+    line-height:1.05;
+    max-width:760px;
+  }
+  .type-line{
+    margin-top:18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:17px;
+    color:var(--text-soft);
+    max-width:640px;
+    border-left:3px solid var(--tan);
+    padding-left:14px;
+    min-height:1.6em;
+  }
+  .type-line .cursor{
+    display:inline-block;
+    width:8px;
+    background:var(--ink);
+    animation:blink 1s step-end infinite;
+    margin-left:2px;
+    height:1em;
+    vertical-align:text-bottom;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-desc{
+    margin-top:26px;
+    max-width:560px;
+    color:var(--text);
+    font-size:16px;
+  }
+
+  .cta-row{
+    margin-top:36px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:4px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-primary:hover{box-shadow:0 6px 0 rgba(22,35,63,0.15);}
+  .btn-ghost{
+    border-color:var(--ink);
+    color:var(--ink);
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{
+    padding:76px 0;
+    border-top:1px solid var(--line-soft);
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:44px;
+  }
+  .tag-no{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--stamp);
+    background:rgba(156,59,59,0.08);
+    border:1px solid rgba(156,59,59,0.25);
+    padding:3px 9px;
+    border-radius:4px;
+  }
+  .section-head h2{
+    font-size:28px;
+  }
+  .fade-in{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .fade-in.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:start;
+  }
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .about-text p{margin:0 0 16px; color:var(--text);}
+  .about-text p:last-child{margin-bottom:0;}
+
+  .file-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:26px 26px 8px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .file-card::before{
+    content:"PERSONNEL FILE";
+    position:absolute;
+    top:-11px;
+    left:20px;
+    background:var(--tan);
+    color:#fff;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    padding:3px 10px;
+    border-radius:3px;
+  }
+  .field-row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px dashed var(--line);
+    font-size:14px;
+  }
+  .field-row:last-child{border-bottom:none;}
+  .field-label{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--text-soft);
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .field-value{
+    font-weight:600;
+    color:var(--ink);
+    text-align:right;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:16px;
+  }
+  @media (max-width:900px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .services-grid{grid-template-columns:1fr;} }
+  .service-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:8px 8px 4px 4px;
+    padding:22px 18px;
+    position:relative;
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--tan-deep);
+  }
+  .service-card .tab{
+    position:absolute;
+    top:-9px;
+    left:16px;
+    width:34px;
+    height:9px;
+    background:var(--tan);
+    border-radius:3px 3px 0 0;
+  }
+  .service-card h3{
+    font-size:16px;
+    margin-bottom:8px;
+  }
+  .service-card p{
+    font-size:13.5px;
+    color:var(--text-soft);
+    margin:0;
+  }
+
+  /* ---------- PORTFOLIO ---------- */
+  .note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--text-soft);
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-left:3px solid var(--tan-deep);
+    padding:12px 16px;
+    border-radius:4px;
+    margin-bottom:32px;
+  }
+  .portfolio-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
+  @media (max-width:760px){ .portfolio-grid{grid-template-columns:1fr;} }
+  .record-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .record-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 18px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, #fff, var(--paper-raised));
+  }
+  .record-head h3{font-size:16px;}
+  .record-id{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ledger);
+    border:1px solid var(--ledger);
+    padding:2px 8px;
+    border-radius:3px;
+  }
+  .record-body{padding:18px;}
+  .record-body p{
+    font-size:13.5px;
+    color:var(--text-soft);
+    margin:0 0 14px;
+  }
+
+  table.mini{
+    width:100%;
+    border-collapse:collapse;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+  }
+  table.mini th, table.mini td{
+    text-align:left;
+    padding:6px 8px;
+    border-bottom:1px solid var(--line-soft);
+    color:var(--text);
+  }
+  table.mini th{
+    color:var(--text-soft);
+    font-weight:500;
+    text-transform:uppercase;
+    font-size:10.5px;
+    letter-spacing:0.05em;
+  }
+
+  .bar-track{
+    height:8px;
+    background:var(--line-soft);
+    border-radius:4px;
+    overflow:hidden;
+    margin-top:4px;
+  }
+  .bar-fill{
+    height:100%;
+    background:var(--ledger);
+    border-radius:4px;
+  }
+  .bar-row{margin-bottom:10px;}
+  .bar-row .bar-label{
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--text-soft);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .ledger{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .ledger th{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--text-soft);
+    text-align:left;
+    padding:12px 18px;
+    background:#eeece2;
+    border-bottom:1px solid var(--line);
+  }
+  .ledger td{
+    padding:14px 18px;
+    border-bottom:1px solid var(--line-soft);
+    font-size:14px;
+    vertical-align:middle;
+  }
+  .ledger tr:last-child td{border-bottom:none;}
+  .level-track{
+    width:160px;
+    height:9px;
+    background:var(--line-soft);
+    border-radius:4px;
+    overflow:hidden;
+    display:inline-block;
+    vertical-align:middle;
+    margin-right:10px;
+  }
+  .level-fill{height:100%;background:var(--tan-deep);}
+  .level-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ledger);
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .log{
+    border-left:2px solid var(--line);
+    margin-left:8px;
+    padding-left:28px;
+  }
+  .log-entry{
+    position:relative;
+    padding-bottom:38px;
+  }
+  .log-entry:last-child{padding-bottom:0;}
+  .log-entry::before{
+    content:"";
+    position:absolute;
+    left:-34px;
+    top:4px;
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2.5px solid var(--tan-deep);
+  }
+  .log-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--stamp);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    margin-bottom:4px;
+  }
+  .log-entry h3{font-size:18px; margin-bottom:6px;}
+  .log-entry .org{
+    color:var(--text-soft);
+    font-size:13.5px;
+    margin-bottom:10px;
+    display:block;
+  }
+  .log-entry ul{
+    margin:0;
+    padding-left:18px;
+    color:var(--text);
+    font-size:14px;
+  }
+  .log-entry li{margin-bottom:5px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:10px;
+    padding:52px 44px;
+    text-align:center;
+  }
+  .contact-box h2{color:var(--paper); font-size:30px;}
+  .contact-box p{
+    color:#c7cde0;
+    max-width:520px;
+    margin:14px auto 30px;
+    font-size:15px;
+  }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .contact-box .btn-primary{
+    background:var(--tan);
+    color:var(--ink);
+  }
+  .contact-box .btn-ghost{
+    border-color:#c7cde0;
+    color:var(--paper);
+  }
+  .contact-meta{
+    margin-top:34px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:#8b93ab;
+    letter-spacing:0.04em;
+  }
+
+  footer{
+    text-align:center;
+    padding:28px 0 40px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--text-soft);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">S. ALI <b>·</b> FILE NO. 2026-ADMIN</div>
+    <nav class="tabs">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="stamp">Available<br>Remote<br>Worldwide</div>
+  <span class="eyebrow">Remote Administrative Services</span>
+  <h1>Shahid Ali</h1>
+  <div class="type-line"><span id="typed"></span><span class="cursor"></span></div>
+  <p class="hero-desc">I help businesses stay organised — accurate data entry, HR &amp; student record management, spreadsheet systems, and document handling, delivered remotely with zero data loss and a strong eye for detail.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="mailto:sakhan064@gmail.com">Email Me →</a>
+    <a class="btn btn-ghost" href="#portfolio">View Portfolio</a>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <div class="section-head">
+    <span class="tag-no">01</span>
+    <h2>About</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>I'm an administrative and records specialist with over seven years of experience supporting a government education office in Pakistan — managing staff and student records, drafting official documentation, and keeping departmental workflows on schedule.</p>
+      <p>My background spans HRIS and SBA portal administration, Excel-based reporting, and day-to-day office coordination, alongside a parallel career teaching English at secondary level — which sharpened my written and verbal communication in professional English (PTE Academic 63).</p>
+      <p>I now bring that same reliability to remote clients: business owners, consultants, and small teams who need administrative work handled accurately, on time, and without needing to check in.</p>
+    </div>
+    <div class="file-card fade-in">
+      <div class="field-row"><span class="field-label">Experience</span><span class="field-value">7+ years</span></div>
+      <div class="field-row"><span class="field-label">Records managed</span><span class="field-value">200+, zero data loss</span></div>
+      <div class="field-row"><span class="field-label">Documents drafted / yr</span><span class="field-value">100+</span></div>
+      <div class="field-row"><span class="field-label">Retrieval time reduced</span><span class="field-value">30%</span></div>
+      <div class="field-row"><span class="field-label">English proficiency</span><span class="field-value">PTE Academic 63</span></div>
+      <div class="field-row"><span class="field-label">Availability</span><span class="field-value">Immediate, remote</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="wrap">
+  <div class="section-head">
+    <span class="tag-no">02</span>
+    <h2>Services</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in"><div class="tab"></div><h3>Data Entry</h3><p>Fast, accurate entry across spreadsheets, forms, and internal systems.</p></div>
+    <div class="service-card fade-in"><div class="tab"></div><h3>Administrative Support</h3><p>Inbox triage, scheduling, correspondence, and day-to-day coordination.</p></div>
+    <div class="service-card fade-in"><div class="tab"></div><h3>HRIS Management</h3><p>Staff record upkeep, verification, and reporting inside HR systems.</p></div>
+    <div class="service-card fade-in"><div class="tab"></div><h3>Excel &amp; Spreadsheets</h3><p>Formulas, dashboards, conditional formatting, and clean reporting layouts.</p></div>
+    <div class="service-card fade-in"><div class="tab"></div><h3>PDF ⇄ Excel Conversion</h3><p>Turning scanned or static documents into usable, editable data.</p></div>
+    <div class="service-card fade-in"><div class="tab"></div><h3>Database Management</h3><p>Structured, searchable records for staff, students, clients, or inventory.</p></div>
+    <div class="service-card fade-in"><div class="tab"></div><h3>Email Management</h3><p>Organised inboxes, timely responses, and calendar coordination.</p></div>
+    <div class="service-card fade-in"><div class="tab"></div><h3>Internet Research</h3><p>Gathering, verifying, and summarising information for decisions.</p></div>
+  </div>
+</section>
+
+<section id="portfolio" class="wrap">
+  <div class="section-head">
+    <span class="tag-no">03</span>
+    <h2>Portfolio</h2>
+  </div>
+  <div class="note">Note — samples below are recreated with illustrative data to protect the confidentiality of real staff and student records.</div>
+  <div class="portfolio-grid">
+
+    <div class="record-card fade-in">
+      <div class="record-head"><h3>HRIS Staff Records</h3><span class="record-id">RECORD 001</span></div>
+      <div class="record-body">
+        <p>Verified and updated employee data across departments; generated summary reports for administration.</p>
+        <table class="mini">
+          <tr><th>Staff ID</th><th>Department</th><th>Status</th></tr>
+          <tr><td>EMP-104</td><td>Academics</td><td>Verified</td></tr>
+          <tr><td>EMP-118</td><td>Administration</td><td>Verified</td></tr>
+          <tr><td>EMP-122</td><td>Facilities</td><td>Updated</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="record-card fade-in">
+      <div class="record-head"><h3>Student Database</h3><span class="record-id">RECORD 002</span></div>
+      <div class="record-body">
+        <p>Organised 121 student records by class with filters for quick lookup and reporting.</p>
+        <table class="mini">
+          <tr><th>Class</th><th>Enrolled</th><th>Records Complete</th></tr>
+          <tr><td>Grade 9</td><td>41</td><td>100%</td></tr>
+          <tr><td>Grade 10</td><td>38</td><td>100%</td></tr>
+          <tr><td>Grade 11</td><td>42</td><td>100%</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="record-card fade-in">
+      <div class="record-head"><h3>Attendance Tracker</h3><span class="record-id">RECORD 003</span></div>
+      <div class="record-body">
+        <p>Built a formula-driven tracker with automatic monthly totals and conditional highlighting.</p>
+        <div class="bar-row">
+          <div class="bar-label"><span>Grade 9</span><span>96%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:96%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Grade 10</span><span>91%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:91%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Grade 11</span><span>94%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:94%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="record-card fade-in">
+      <div class="record-head"><h3>Document Formatting</h3><span class="record-id">RECORD 004</span></div>
+      <div class="record-body">
+        <p>Drafted and formatted 100+ official letters and compliance reports annually to a consistent house style.</p>
+        <table class="mini">
+          <tr><th>Document Type</th><th>Volume / Year</th></tr>
+          <tr><td>Official letters</td><td>60+</td></tr>
+          <tr><td>Compliance reports</td><td>25+</td></tr>
+          <tr><td>Internal memos</td><td>15+</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="section-head">
+    <span class="tag-no">04</span>
+    <h2>Skills</h2>
+  </div>
+  <table class="ledger fade-in">
+    <tr><th>Skill</th><th>Proficiency</th><th></th></tr>
+    <tr><td>Microsoft Excel</td><td><span class="level-track"><span class="level-fill" style="width:95%"></span></span></td><td class="level-tag">Advanced</td></tr>
+    <tr><td>Google Workspace</td><td><span class="level-track"><span class="level-fill" style="width:92%"></span></span></td><td class="level-tag">Advanced</td></tr>
+    <tr><td>Data Entry</td><td><span class="level-track"><span class="level-fill" style="width:96%"></span></span></td><td class="level-tag">Advanced</td></tr>
+    <tr><td>HRIS Administration</td><td><span class="level-track"><span class="level-fill" style="width:88%"></span></span></td><td class="level-tag">Advanced</td></tr>
+    <tr><td>Microsoft Word</td><td><span class="level-track"><span class="level-fill" style="width:90%"></span></span></td><td class="level-tag">Advanced</td></tr>
+    <tr><td>Administrative Support</td><td><span class="level-track"><span class="level-fill" style="width:93%"></span></span></td><td class="level-tag">Advanced</td></tr>
+    <tr><td>Business English</td><td><span class="level-track"><span class="level-fill" style="width:85%"></span></span></td><td class="level-tag">PTE 63</td></tr>
+  </table>
+</section>
+
+<section id="experience" class="wrap">
+  <div class="section-head">
+    <span class="tag-no">05</span>
+    <h2>Experience</h2>
+  </div>
+  <div class="log fade-in">
+    <div class="log-entry">
+      <div class="log-date">2019 — Present</div>
+      <h3>Office Administrator &amp; Documentation Specialist</h3>
+      <span class="org">KP Education Department, Pakistan (Remote-capable)</span>
+      <ul>
+        <li>Drafted, formatted and managed 100+ official documents and compliance reports annually</li>
+        <li>Administered staff and student records for 200+ individuals via HRIS and SBA portals with zero data loss</li>
+        <li>Streamlined filing systems, cutting document retrieval time by an estimated 30%</li>
+        <li>Coordinated workflows across departments, improving reporting accuracy and on-time submission</li>
+      </ul>
+    </div>
+    <div class="log-entry">
+      <div class="log-date">2019 — Present</div>
+      <h3>English Language Teacher, Secondary Level</h3>
+      <span class="org">Government School, KP Education Department</span>
+      <ul>
+        <li>Delivered structured lessons to classes of 30+ students</li>
+        <li>Maintained classroom records, attendance, and performance-tracking documentation</li>
+        <li>Communicated professionally with parents, colleagues, and education officials</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="contact-box fade-in">
+    <span class="eyebrow" style="color:var(--tan); border-color:var(--tan);">Get in touch</span>
+    <h2>Let's get your admin handled</h2>
+    <p>Available immediately for remote work. Reach out for data entry, records management, or general administrative support.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:sakhan064@gmail.com">sakhan064@gmail.com</a>
+      <a class="btn btn-ghost" href="https://wa.me/923359251392" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/shahid-ali-7a69543a1" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="contact-meta">+92 335 9251392 &nbsp;·&nbsp; linkedin.com/in/shahid-ali-7a69543a1</div>
+  </div>
+</section>
+
+<footer>© 2026 Shahid Ali — Remote Administrative &amp; Records Specialist</footer>
+
+<script>
+  // Typewriter effect for hero subtitle (runs once, respects reduced motion)
+  const line = "Remote Administrative Assistant · Data & Records Specialist · HRIS Administrator";
+  const el = document.getElementById('typed');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(prefersReduced){
+    el.textContent = line;
+  } else {
+    let i = 0;
+    function typeChar(){
+      if(i <= line.length){
+        el.textContent = line.slice(0, i);
+        i++;
+        setTimeout(typeChar, 22);
+      }
+    }
+    typeChar();
+  }
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
